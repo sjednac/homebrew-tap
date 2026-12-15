@@ -3,17 +3,17 @@
 class OrbitalProbes < Formula
   desc "Local MCP servers that read data already on your Mac"
   homepage "https://github.com/sjednac/homebrew-tap"
-  version "0.1.1"
+  version "0.1.2"
   license "MIT"
 
   depends_on :macos
 
   if Hardware::CPU.arm?
-    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-probes-v0.1.1/orbital-probes-darwin-arm64.tar.gz"
-    sha256 "143b43c67769fd2f5c1b973f2912440fd379145b7fe154a261b87e6d55b18aac"
+    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-probes-v0.1.2/orbital-probes-darwin-arm64.tar.gz"
+    sha256 "120c44938d827de5423054bc772ba65d718a976106850d37f86c3e1250643ab3"
   else
-    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-probes-v0.1.1/orbital-probes-darwin-amd64.tar.gz"
-    sha256 "31b50d484d920dce516c513e64442522cbd8ab4744d392ce45b53c7ebf9150d6"
+    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-probes-v0.1.2/orbital-probes-darwin-amd64.tar.gz"
+    sha256 "53d97ce4aeeb09d73fc762a21a0e69ab79243fe5c52408781ad5a30af85dd58c"
   end
 
   def install
@@ -30,15 +30,19 @@ class OrbitalProbes < Formula
 
   def caveats
     <<~EOS
-      Install a probe in Claude Desktop by opening its extension:
-        open #{opt_pkgshare}/probe-whatsapp.mcpb
-
-      Or add it to Claude Code:
-        claude mcp add whatsapp #{opt_bin}/probe-whatsapp
-
-      The app that launches a probe (Claude Desktop, or your terminal)
-      needs access to the other app's data: System Settings → Privacy &
-      Security → Full Disk Access.
+      ┌─ orbital-probes ──────────────────────────────────────────
+      │
+      │  Claude Desktop: open the extension, then click Install
+      │    open #{opt_pkgshare}/probe-whatsapp.mcpb
+      │
+      │  Claude Code: add it to the current project
+      │    claude mcp add whatsapp #{opt_bin}/probe-whatsapp
+      │
+      │  Then give that app (Claude, or your terminal) access:
+      │    System Settings → Privacy & Security → Full Disk Access
+      │
+      │  After `brew upgrade orbital-probes`, restart Claude Desktop.
+      └───────────────────────────────────────────────────────────
     EOS
   end
 
