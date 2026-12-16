@@ -3,17 +3,17 @@
 class OrbitalProbes < Formula
   desc "Local MCP servers that read data already on your Mac"
   homepage "https://github.com/sjednac/homebrew-tap"
-  version "0.1.2"
+  version "0.2.0"
   license "MIT"
 
   depends_on :macos
 
   if Hardware::CPU.arm?
-    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-probes-v0.1.2/orbital-probes-darwin-arm64.tar.gz"
-    sha256 "120c44938d827de5423054bc772ba65d718a976106850d37f86c3e1250643ab3"
+    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-probes-v0.2.0/orbital-probes-darwin-arm64.tar.gz"
+    sha256 "e2b1b3c75517982191a5b9c1a8b48522f0b7b3caeb8185ded53814eac39adc95"
   else
-    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-probes-v0.1.2/orbital-probes-darwin-amd64.tar.gz"
-    sha256 "53d97ce4aeeb09d73fc762a21a0e69ab79243fe5c52408781ad5a30af85dd58c"
+    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-probes-v0.2.0/orbital-probes-darwin-amd64.tar.gz"
+    sha256 "df114ae0bf2763fe9192e717869e1fd1adef889aa0adc71936fa91cb9b137138"
   end
 
   def install
@@ -32,11 +32,14 @@ class OrbitalProbes < Formula
     <<~EOS
       ┌─ orbital-probes ──────────────────────────────────────────
       │
-      │  Claude Desktop: open the extension, then click Install
+      │  Claude Desktop: open the extension of each probe you want,
+      │  then click Install
       │    open #{opt_pkgshare}/probe-whatsapp.mcpb
+      │    open #{opt_pkgshare}/probe-imessage.mcpb
       │
-      │  Claude Code: add it to the current project
+      │  Claude Code: add the probes you want to the current project
       │    claude mcp add whatsapp #{opt_bin}/probe-whatsapp
+      │    claude mcp add imessage #{opt_bin}/probe-imessage
       │
       │  Then give that app (Claude, or your terminal) access:
       │    System Settings → Privacy & Security → Full Disk Access
@@ -49,12 +52,14 @@ class OrbitalProbes < Formula
   test do
     init = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":' \
            '{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"brew","version":"0"}}}'
-    # Read the reply before closing stdin: the probe exits on EOF without answering.
-    reply = IO.popen(bin/"probe-whatsapp", "r+") do |io|
-      io.puts init
-      io.gets.tap { io.close_write }
+    %w[probe-whatsapp probe-imessage].each do |probe|
+      # Read the reply before closing stdin: the probe exits on EOF without answering.
+      reply = IO.popen(bin/probe, "r+") do |io|
+        io.puts init
+        io.gets.tap { io.close_write }
+      end
+      assert_match "\"version\":\"#{version}\"", reply
+      assert_path_exists pkgshare/"#{probe}.mcpb"
     end
-    assert_match "\"version\":\"#{version}\"", reply
-    assert_path_exists pkgshare/"probe-whatsapp.mcpb"
   end
 end
