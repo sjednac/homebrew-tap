@@ -3,17 +3,17 @@
 class OrbitalProbes < Formula
   desc "Local MCP servers that read data already on your Mac"
   homepage "https://github.com/sjednac/homebrew-tap"
-  version "0.2.0"
+  version "0.3.0"
   license "MIT"
 
   depends_on :macos
 
   if Hardware::CPU.arm?
-    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-probes-v0.2.0/orbital-probes-darwin-arm64.tar.gz"
-    sha256 "e2b1b3c75517982191a5b9c1a8b48522f0b7b3caeb8185ded53814eac39adc95"
+    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-probes-v0.3.0/orbital-probes-darwin-arm64.tar.gz"
+    sha256 "e13c4b86b46f7ad1df92655e999b6b9b47c91c0baa802a1c53732d29d6a67346"
   else
-    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-probes-v0.2.0/orbital-probes-darwin-amd64.tar.gz"
-    sha256 "df114ae0bf2763fe9192e717869e1fd1adef889aa0adc71936fa91cb9b137138"
+    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-probes-v0.3.0/orbital-probes-darwin-amd64.tar.gz"
+    sha256 "fc1d95e1259349dc752ffe68134fa244c33c92a22b59551dd2a899d28a371d62"
   end
 
   def install
@@ -41,10 +41,13 @@ class OrbitalProbes < Formula
       │    claude mcp add whatsapp #{opt_bin}/probe-whatsapp
       │    claude mcp add imessage #{opt_bin}/probe-imessage
       │
-      │  Then give that app (Claude, or your terminal) access:
+      │  Then give each probe Full Disk Access (+, then ⌘⇧G):
+      │    #{opt_bin}/probe-whatsapp
+      │    #{opt_bin}/probe-imessage
       │    System Settings → Privacy & Security → Full Disk Access
       │
-      │  After `brew upgrade orbital-probes`, restart Claude Desktop.
+      │  After `brew upgrade orbital-probes`, grant them again and
+      │  restart Claude Desktop.
       └───────────────────────────────────────────────────────────
     EOS
   end
