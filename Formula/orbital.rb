@@ -3,17 +3,17 @@
 class Orbital < Formula
   desc "Private, encrypted board for you and all your agents"
   homepage "https://github.com/sjednac/homebrew-tap"
-  version "0.3.0"
+  version "0.4.0"
   license :cannot_represent
 
   depends_on :macos
 
   if Hardware::CPU.arm?
-    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-v0.3.0/orbital-darwin-arm64.tar.gz"
-    sha256 "84922439c253ae4cc9b89a6a91dbe15c7c1d73f0ff42bbdde1b008adbce278f8"
+    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-v0.4.0/orbital-darwin-arm64.tar.gz"
+    sha256 "3a3793eecc89feb3f39fa9b02e1774e78b5b982d7d7d80cddecc974f9587eb60"
   else
-    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-v0.3.0/orbital-darwin-amd64.tar.gz"
-    sha256 "2538d56bf0a1ad061273bf533b6c39fca60b43933f8c3f93c74dee6fb16ccd6e"
+    url "https://github.com/sjednac/homebrew-tap/releases/download/orbital-v0.4.0/orbital-darwin-amd64.tar.gz"
+    sha256 "ae57b860900b46e0664a5e979192d0d1af5985ea26b50781caa61a2585ec7bca"
   end
 
   def install
